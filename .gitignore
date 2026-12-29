@@ -3,6 +3,7 @@
 /android/
 
 # Exported builds
+/build/
 /builds/
 /export/
 *.apk
