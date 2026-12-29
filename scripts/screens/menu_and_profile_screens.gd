@@ -5,10 +5,9 @@ extends RefCounted
 
 static func build_main_menu() -> Control:
 	var root := MarginContainer.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("margin_left", 68)
 	root.add_theme_constant_override("margin_right", 68)
-	root.add_theme_constant_override("margin_top", 56)
+	root.add_theme_constant_override("margin_top", 44)
 	root.add_theme_constant_override("margin_bottom", 44)
 
 	var layout := HBoxContainer.new()

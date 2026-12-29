@@ -45,7 +45,7 @@ const SCREEN_NAV_ACTIVE := {
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_shell()
 	resized.connect(_apply_responsive_header)
 
@@ -66,13 +66,13 @@ func _process(delta: float) -> void:
 
 func _build_shell() -> void:
 	_backdrop = SceneBackdrop.new()
-	_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_backdrop)
+	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var main_col := VBoxContainer.new()
-	main_col.set_anchors_preset(Control.PRESET_FULL_RECT)
 	main_col.add_theme_constant_override("separation", 0)
 	add_child(main_col)
+	main_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	# Compact, fixed-height horizontal header (never expands vertically)
 	_top_bar = PanelContainer.new()
@@ -151,11 +151,17 @@ func _build_shell() -> void:
 	)
 	bar_row.add_child(save_btn)
 
-	# Content host strictly occupies remaining viewport below header
-	_screen_host = Control.new()
+	# Content host strictly occupies remaining viewport below header.
+	# Using MarginContainer with 0 margins guarantees every screen fills the exact host rect
+	# with zero stale anchor offset expansion on first frame (critical for Godot 4 Web).
+	_screen_host = MarginContainer.new()
 	_screen_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_screen_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_screen_host.clip_contents = true
+	_screen_host.add_theme_constant_override("margin_left", 0)
+	_screen_host.add_theme_constant_override("margin_right", 0)
+	_screen_host.add_theme_constant_override("margin_top", 0)
+	_screen_host.add_theme_constant_override("margin_bottom", 0)
 	main_col.add_child(_screen_host)
 
 	# Toast banner
@@ -175,8 +181,8 @@ func _build_shell() -> void:
 	_fade_rect = ColorRect.new()
 	_fade_rect.color = Color(0.05, 0.06, 0.12, 0.0)
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_fade_rect)
+	_fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 func _apply_responsive_header() -> void:
@@ -250,13 +256,16 @@ func _swap_screen(screen_id: String, params: Dictionary) -> void:
 			view = MenuAndProfileScreens.build_main_menu()
 
 	if view != null:
-		view.set_anchors_preset(Control.PRESET_FULL_RECT)
+		view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_screen_host.add_child(view)
 		ThemeFactory.animate_entrance(view, 0.0, 12.0)
 
 
 func _build_dialogue_screen(sequence_id: String, next_screen: String) -> Control:
 	var dv := DialogueView.new()
+	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dv.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dv.sequence_completed.connect(func(_seq_id: String):
 		SaveManager.save_game()
 		SceneRouter.navigate_to(next_screen, {"beat_idx": 0} if next_screen == "pitch_screen" else {})

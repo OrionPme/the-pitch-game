@@ -300,7 +300,7 @@ func animate_entrance(node: Control, delay: float = 0.0, offset_y: float = 16.0)
 		node.modulate.a = 1.0
 		return
 	node.modulate.a = 0.0
-	var allow_slide := not (node.get_parent() is BoxContainer)
+	var allow_slide := not (node.get_parent() is Container)
 	var start_y: float = node.position.y
 	if allow_slide:
 		node.position.y = start_y + offset_y
