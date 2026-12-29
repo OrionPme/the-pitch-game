@@ -184,6 +184,16 @@ static func build_judge_dialogue(params: Dictionary) -> Control:
 		var dstr := DecisionEngine.format_deltas(deltas)
 		r_meta.text = "%s\n%s" % [summary_line, dstr] if not dstr.is_empty() else summary_line
 		reaction_card.visible = true
+		ThemeFactory.animate_entrance(reaction_card, 0.0, 14.0)
+		var conf_delta := int(deltas.get("judge_confidence", 0))
+		if conf_delta >= 5:
+			portrait.play_reaction("confident")
+			if AudioManager:
+				AudioManager.play_positive()
+		elif conf_delta <= -4:
+			portrait.play_reaction("disagree")
+		else:
+			portrait.play_reaction("neutral")
 		SaveManager.save_game()
 
 	# Suggested choices A-D

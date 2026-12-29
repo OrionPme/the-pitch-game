@@ -465,6 +465,45 @@ static func build_settings() -> Control:
 	)
 	col.add_child(trans_check)
 
+	# Reduced motion toggle
+	var motion_check := CheckButton.new()
+	motion_check.text = "Reduced motion (disable parallax, particles & bounce animations)"
+	motion_check.button_pressed = bool(GameState.settings.get("reduced_motion", false))
+	motion_check.toggled.connect(func(v: bool):
+		GameState.settings["reduced_motion"] = v
+		SaveManager.save_game()
+	)
+	col.add_child(motion_check)
+
+	# Audio mute toggle
+	var mute_check := CheckButton.new()
+	mute_check.text = "Mute procedural UI & dialogue sound cues"
+	mute_check.button_pressed = bool(GameState.settings.get("audio_muted", false))
+	mute_check.toggled.connect(func(v: bool):
+		GameState.settings["audio_muted"] = v
+		SaveManager.save_game()
+	)
+	col.add_child(mute_check)
+
+	# SFX volume slider
+	var vol_row := HBoxContainer.new()
+	vol_row.add_theme_constant_override("separation", 12)
+	var vol_lbl := ThemeFactory.make_inline_label("Sound Cue Volume", 15, ThemeFactory.TEXT_PRIMARY)
+	vol_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var vol_slider := HSlider.new()
+	vol_slider.min_value = 0.0
+	vol_slider.max_value = 1.0
+	vol_slider.step = 0.05
+	vol_slider.value = float(GameState.settings.get("sfx_volume", 0.55))
+	vol_slider.custom_minimum_size = Vector2(200, 24)
+	vol_slider.value_changed.connect(func(v: float):
+		GameState.settings["sfx_volume"] = v
+		SaveManager.save_game()
+	)
+	vol_row.add_child(vol_lbl)
+	vol_row.add_child(vol_slider)
+	col.add_child(vol_row)
+
 	col.add_child(HSeparator.new())
 	col.add_child(ThemeFactory.make_heading("Local Save Management", 20, ThemeFactory.TEXT_PRIMARY))
 

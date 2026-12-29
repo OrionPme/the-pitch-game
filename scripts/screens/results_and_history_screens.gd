@@ -30,6 +30,9 @@ static func build_shortlist_result() -> Control:
 
 	var hero := ThemeFactory.make_card(Color(0.11, 0.13, 0.25, 0.96), accent, 24)
 	col.add_child(hero)
+	ThemeFactory.animate_entrance(hero, 0.04, 18.0)
+	if AudioManager:
+		AudioManager.play_reveal()
 	var hc := VBoxContainer.new()
 	hc.add_theme_constant_override("separation", 8)
 	hero.add_child(hc)
@@ -153,6 +156,9 @@ static func build_results_screen() -> Control:
 
 	var hero := ThemeFactory.make_card(Color(0.11, 0.13, 0.25, 0.96), accent, 26)
 	col.add_child(hero)
+	ThemeFactory.animate_entrance(hero, 0.05, 22.0)
+	if AudioManager:
+		AudioManager.play_reveal()
 	var hc := VBoxContainer.new()
 	hc.add_theme_constant_override("separation", 8)
 	hero.add_child(hc)

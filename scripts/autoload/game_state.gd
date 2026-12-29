@@ -68,6 +68,9 @@ var settings: Dictionary = {
 	"text_speed": "Normal", # "Fast", "Normal", "Instant"
 	"transitions_enabled": true,
 	"show_stat_hints": true,
+	"reduced_motion": false,
+	"audio_muted": false,
+	"sfx_volume": 0.55,
 	"player_pronoun_style": "Founder"
 }
 
