@@ -1,0 +1,50 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported builds
+/builds/
+/export/
+*.apk
+*.aab
+*.pck
+*.zip
+*.exe
+*.x86_64
+*.dmg
+*.app
+
+# Godot-specific temporary files
+*.import
+*.translation
+*.uid
+override.cfg
+
+# Mono / C# (not used, kept for safety)
+.mono/
+data_*/
+mono_crash.*.json
+
+# System & IDE files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local secrets & environment
+.env
+.env.*
+*.key
+*.pem
+*.token
+secrets.json
+credentials.json
+
+# Local player save files (do not commit personal saves)
+*.sav
+save_game*.json
+user_data/

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141831"/>
+      <stop offset="100%" stop-color="#2b2152"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2b866"/>
+      <stop offset="100%" stop-color="#e07a5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="18" fill="none" stroke="#6f5be8" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Stylized spotlight cone -->
+  <polygon points="64,18 28,108 100,108" fill="#8b7cf6" fill-opacity="0.16"/>
+  <!-- Stylized microphone / stage beacon -->
+  <rect x="52" y="34" width="24" height="38" rx="12" fill="url(#accent)"/>
+  <path d="M40 60 C40 76, 50 86, 64 86 C78 86, 88 76, 88 60" fill="none" stroke="#f5efe6" stroke-width="5" stroke-linecap="round"/>
+  <line x1="64" y1="86" x2="64" y2="102" stroke="#f5efe6" stroke-width="5" stroke-linecap="round"/>
+  <line x1="48" y1="102" x2="80" y2="102" stroke="#f5efe6" stroke-width="5" stroke-linecap="round"/>
+  <!-- Spark -->
+  <circle cx="90" cy="34" r="5" fill="#f2b866"/>
+</svg>
